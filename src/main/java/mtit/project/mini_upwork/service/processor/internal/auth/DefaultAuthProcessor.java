@@ -2,7 +2,7 @@ package mtit.project.mini_upwork.service.processor.internal.auth;
 
 import jakarta.mail.MessagingException;
 import mtit.project.mini_upwork.exception.ResourceNotFound;
-import mtit.project.mini_upwork.repository.enumeration.Gender;
+import mtit.project.mini_upwork.repository.model.enumeration.Gender;
 import mtit.project.mini_upwork.service.dto.auth.SignInRequestDto;
 import mtit.project.mini_upwork.service.dto.auth.SignInResponseDto;
 import mtit.project.mini_upwork.service.dto.auth.SignUpRequestDto;

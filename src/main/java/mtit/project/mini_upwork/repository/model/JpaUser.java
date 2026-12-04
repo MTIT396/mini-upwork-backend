@@ -2,10 +2,12 @@ package mtit.project.mini_upwork.repository.model;
 
 import jakarta.persistence.*;
 import lombok.*;
-import mtit.project.mini_upwork.repository.enumeration.Gender;
+import mtit.project.mini_upwork.repository.model.enumeration.Gender;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Builder
@@ -42,4 +44,13 @@ public class JpaUser extends Auditable {
 
     @Column(nullable = false)
     private Boolean active;
+
+    @Builder.Default
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "user_roles",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "role_id")
+    )
+    private Set<JpaRole> roles = new HashSet<>();
 }
