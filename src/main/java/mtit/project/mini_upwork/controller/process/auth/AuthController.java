@@ -1,9 +1,11 @@
 package mtit.project.mini_upwork.controller.process.auth;
 
 import jakarta.mail.MessagingException;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import mtit.project.mini_upwork.common.web.enumeration.ResponseCode;
+import mtit.project.mini_upwork.common.web.response.ResponseMessage;
 import mtit.project.mini_upwork.controller.dto.auth.SignInRequest;
 import mtit.project.mini_upwork.controller.dto.auth.SignUpRequest;
 import mtit.project.mini_upwork.controller.dto.auth.SignUpResponse;
@@ -11,6 +13,7 @@ import mtit.project.mini_upwork.controller.dto.auth.SignInResponse;
 import mtit.project.mini_upwork.controller.dto.auth.VerifyAccountRequest;
 import mtit.project.mini_upwork.controller.mapper.auth.AuthControllerMapper;
 import mtit.project.mini_upwork.exception.MissingFieldException;
+import mtit.project.mini_upwork.exception.ResourceNotFound;
 import mtit.project.mini_upwork.service.AuthService;
 import mtit.project.mini_upwork.util.jwt.CookieUtil;
 import org.springframework.beans.factory.annotation.Value;
@@ -79,5 +82,19 @@ public class AuthController {
                 .data(returnData)
                 .build();
         return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
+    @PostMapping("logout")
+    public ResponseEntity<ResponseAPI<?>> logout(HttpServletRequest request, HttpServletResponse response) {
+        CookieUtil.getCookieValue(request, "refresh_token")
+                .orElseThrow(() -> new ResourceNotFound("Refresh token not found."));
+        CookieUtil.deleteCookie(response, "refresh_token", "/");
+        var resp = ResponseAPI.builder()
+                .code(ResponseCode.SUCCESS.getCode())
+                .message(ResponseCode.SUCCESS.getMessage())
+                .status(true)
+                .data(new ResponseMessage("Logout successful."))
+                .build();
+        return ResponseEntity.status(HttpStatus.OK).body(resp);
     }
 }
