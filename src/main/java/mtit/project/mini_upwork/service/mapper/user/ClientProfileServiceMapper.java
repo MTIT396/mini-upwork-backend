@@ -16,7 +16,7 @@ public interface ClientProfileServiceMapper {
     List<ClientProfileDto> toDtoList(List<JpaClientProfile> entities);
 
     // service.dto (input) -> entity (create)
-    // id, timestamps do JPA tự sinh
+    // id do JPA tự sinh
     @Mapping(target = "id", ignore = true)
     JpaClientProfile toEntity(ClientProfileDto dto);
 

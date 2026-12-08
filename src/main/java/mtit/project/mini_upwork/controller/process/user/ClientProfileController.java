@@ -60,10 +60,8 @@ public class ClientProfileController {
     }
 
     @GetMapping("/{userId}")
-    public ResponseEntity<ResponseAPI<ClientProfileResponse>> getPublic() {
-
-        var userData = authHelper.getUser();
-        var data = clientProfileService.getPublic(userData.getId());
+    public ResponseEntity<ResponseAPI<ClientProfileResponse>> getPublic(@PathVariable Long userId) {
+        var data = clientProfileService.getPublic(userId);
         var result = clientProfileControllerMapper.toDomain(data);
         var response = ResponseAPI.<ClientProfileResponse>builder()
                 .code(ResponseCode.SUCCESS.getCode())
