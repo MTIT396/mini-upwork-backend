@@ -5,7 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import mtit.project.mini_upwork.exception.ResourceNotFound;
 import mtit.project.mini_upwork.repository.JpaClientProfileRepository;
 import mtit.project.mini_upwork.repository.model.JpaClientProfile;
-import mtit.project.mini_upwork.controller.dto.user.ClientProfileRequest;
+import mtit.project.mini_upwork.controller.dto.user.client.ClientProfileRequest;
 import mtit.project.mini_upwork.service.provider.IClientProfileProvider;
 import org.springframework.stereotype.Component;
 

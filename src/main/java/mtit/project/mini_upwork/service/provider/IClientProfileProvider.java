@@ -1,7 +1,7 @@
 package mtit.project.mini_upwork.service.provider;
 
 import mtit.project.mini_upwork.repository.model.JpaClientProfile;
-import mtit.project.mini_upwork.controller.dto.user.ClientProfileRequest;
+import mtit.project.mini_upwork.controller.dto.user.client.ClientProfileRequest;
 
 import java.util.Optional;
 

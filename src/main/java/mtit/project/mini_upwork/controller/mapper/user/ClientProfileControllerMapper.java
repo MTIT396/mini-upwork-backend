@@ -1,8 +1,8 @@
 package mtit.project.mini_upwork.controller.mapper.user;
 
-import mtit.project.mini_upwork.controller.dto.user.ClientProfileResponse;
-import mtit.project.mini_upwork.controller.dto.user.ClientProfileRequest;
-import mtit.project.mini_upwork.controller.dto.user.UpdateClientProfileRequest;
+import mtit.project.mini_upwork.controller.dto.user.client.ClientProfileResponse;
+import mtit.project.mini_upwork.controller.dto.user.client.ClientProfileRequest;
+import mtit.project.mini_upwork.controller.dto.user.client.UpdateClientProfileRequest;
 import mtit.project.mini_upwork.service.dto.user.ClientProfileDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

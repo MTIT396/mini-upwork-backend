@@ -1,4 +1,4 @@
-package mtit.project.mini_upwork.controller.dto.user;
+package mtit.project.mini_upwork.controller.dto.user.freelancer;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Size;
@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class UpdateFreelancerProfileRequest {
+public class FreelancerProfileRequest {
 
     @Size(max = 200)
     private String title;

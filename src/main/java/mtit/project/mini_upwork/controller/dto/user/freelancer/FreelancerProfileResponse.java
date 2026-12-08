@@ -1,9 +1,8 @@
-package mtit.project.mini_upwork.controller.dto.user;
+package mtit.project.mini_upwork.controller.dto.user.freelancer;
 
 import lombok.*;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 @Getter
 @Setter

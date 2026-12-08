@@ -1,4 +1,12 @@
 
+INSERT INTO roles (name, description) VALUES
+('USER',       'Default role for every registered user'),
+('CLIENT',     'Can post jobs and hire freelancers'),
+('FREELANCER', 'Can apply to jobs and deliver work'),
+('ADMIN',      'Platform administrator')
+ON CONFLICT (name) DO NOTHING;
+
+
 INSERT INTO permissions (name, description) VALUES
 -- USER
 ('USER_VIEW_ACCOUNT',        'View own account'),

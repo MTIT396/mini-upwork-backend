@@ -1,4 +1,4 @@
-package mtit.project.mini_upwork.controller.dto.user;
+package mtit.project.mini_upwork.controller.dto.user.client;
 
 import jakarta.validation.constraints.Size;
 import lombok.*;
@@ -8,7 +8,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class ClientProfileRequest {
+public class UpdateClientProfileRequest {
     @Size(max = 150)
     private String companyName;
 
