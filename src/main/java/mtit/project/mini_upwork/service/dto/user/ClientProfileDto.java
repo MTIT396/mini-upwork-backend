@@ -1,6 +1,7 @@
 package mtit.project.mini_upwork.service.dto.user;
 
 import lombok.*;
+
 import java.time.LocalDateTime;
 
 @Getter

@@ -20,6 +20,7 @@ import mtit.project.mini_upwork.exception.AuthenticationFailedException;
 import mtit.project.mini_upwork.service.UserService;
 import mtit.project.mini_upwork.service.dto.user.UserDto;
 import mtit.project.mini_upwork.util.jwt.JwtUtil;
+
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -139,8 +140,7 @@ public class JwtFilter extends OncePerRequestFilter {
                             .build()
             );
             response.getWriter().write(errorBody);
-        }
-        finally {
+        } finally {
             MDC.remove("trace.id");
         }
     }

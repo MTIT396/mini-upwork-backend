@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class MiniUpworkApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(MiniUpworkApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(MiniUpworkApplication.class, args);
+    }
 
 }

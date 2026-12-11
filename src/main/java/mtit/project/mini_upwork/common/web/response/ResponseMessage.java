@@ -1,4 +1,5 @@
 package mtit.project.mini_upwork.common.web.response;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

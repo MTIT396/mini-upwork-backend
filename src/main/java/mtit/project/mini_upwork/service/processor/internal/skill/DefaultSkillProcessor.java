@@ -9,6 +9,7 @@ import mtit.project.mini_upwork.service.mapper.skill.SkillServiceMapper;
 import mtit.project.mini_upwork.service.processor.ISkillProcessor;
 import mtit.project.mini_upwork.service.provider.ISkillProvider;
 import org.springframework.stereotype.Component;
+
 import java.util.List;
 
 @Slf4j(topic = "SKILL-PROCESSOR")

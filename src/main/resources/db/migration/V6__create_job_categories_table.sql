@@ -9,6 +9,15 @@ CREATE TABLE job_categories (
     CONSTRAINT uq_job_categories_name UNIQUE (name)
 );
 
+CREATE OR REPLACE FUNCTION set_updated_at()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.updated_at = now();
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+
 CREATE TRIGGER trg_job_categories_updated_at
     BEFORE UPDATE ON job_categories
     FOR EACH ROW EXECUTE FUNCTION set_updated_at();

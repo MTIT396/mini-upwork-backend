@@ -10,6 +10,8 @@ import java.util.Optional;
 @Repository
 public interface JpaSkillRepository extends JpaRepository<JpaSkill, Long> {
     Optional<JpaSkill> findByName(String name);
+
     boolean existsByName(String name);
+
     List<JpaSkill> findAllByIsActiveTrueOrderByNameAsc();
 }

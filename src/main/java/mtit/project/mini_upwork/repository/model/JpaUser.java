@@ -5,6 +5,7 @@ import lombok.*;
 import mtit.project.mini_upwork.repository.model.enumeration.Gender;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
+
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
@@ -40,7 +41,7 @@ public class JpaUser extends Auditable {
     private String name;
 
     @Column(name = "birth")
-    private LocalDate  birth;
+    private LocalDate birth;
 
     @Column(nullable = false)
     private Boolean active;

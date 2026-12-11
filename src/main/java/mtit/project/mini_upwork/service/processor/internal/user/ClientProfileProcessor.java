@@ -8,6 +8,7 @@ import mtit.project.mini_upwork.service.dto.user.ClientProfileDto;
 import mtit.project.mini_upwork.service.mapper.user.ClientProfileServiceMapper;
 import mtit.project.mini_upwork.service.provider.IClientProfileProvider;
 import org.springframework.stereotype.Component;
+
 @Slf4j(topic = "CLIENT-PROFILE-PROCESSOR")
 @Component
 @RequiredArgsConstructor

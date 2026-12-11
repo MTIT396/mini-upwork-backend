@@ -9,6 +9,8 @@ import java.util.Optional;
 @Repository
 public interface JpaClientProfileRepository extends JpaRepository<JpaClientProfile, Long> {
     Optional<JpaClientProfile> findByUserId(Long userId);
+
     boolean existsByUserId(Long userId);
+
     void deleteByUserId(Long userId);
 }

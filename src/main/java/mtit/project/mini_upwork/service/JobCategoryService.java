@@ -9,6 +9,7 @@ import mtit.project.mini_upwork.service.processor.IJobCategoryProcessor;
 import mtit.project.mini_upwork.service.validator.IEligibilityRoleValidator;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 
 @Slf4j(topic = "JOB-CATEGORY-SERVICE")

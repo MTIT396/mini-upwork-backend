@@ -1,4 +1,5 @@
 package mtit.project.mini_upwork.service.processor;
+
 import mtit.project.mini_upwork.repository.model.JpaUser;
 import jakarta.mail.MessagingException;
 import mtit.project.mini_upwork.service.dto.auth.SignInRequestDto;

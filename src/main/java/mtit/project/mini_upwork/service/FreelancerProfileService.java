@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Slf4j(topic = "FREELANCER-PROFILE-SERVICE")
 @Service
 @RequiredArgsConstructor
-public class FreelancerProfileService  {
+public class FreelancerProfileService {
 
     private final FreelancerProfileProcessor freelancerProfileProcessor;
     private final FreelancerProfileServiceMapper freelancerProfileServiceMapper;

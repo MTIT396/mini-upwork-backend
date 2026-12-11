@@ -37,6 +37,7 @@ public class AuthService {
         var formatData = userServiceMapper.toDto(data);
         return mapper.toDto(formatData);
     }
+
     public SignInResponseDto signIn(SignInRequestDto request) {
         var user = jpaUserRepository.findByUsername(request.getInputAccount())
                 .or(() -> jpaUserRepository.findByEmail(request.getInputAccount()))

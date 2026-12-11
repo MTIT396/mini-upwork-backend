@@ -10,6 +10,8 @@ import java.util.Optional;
 @Repository
 public interface JpaJobCategoryRepository extends JpaRepository<JpaJobCategory, Long> {
     Optional<JpaJobCategory> findByName(String name);
+
     boolean existsByName(String name);
+
     List<JpaJobCategory> findAllByIsActiveTrueOrderByNameAsc();
 }

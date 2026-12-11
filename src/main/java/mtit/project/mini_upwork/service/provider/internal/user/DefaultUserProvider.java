@@ -10,6 +10,7 @@ import mtit.project.mini_upwork.repository.JpaUserRepository;
 import mtit.project.mini_upwork.repository.model.JpaUser;
 import mtit.project.mini_upwork.service.mapper.user.UserServiceMapper;
 import mtit.project.mini_upwork.service.provider.IUserProvider;
+
 import java.util.List;
 
 @Component

@@ -15,6 +15,7 @@ import mtit.project.mini_upwork.service.validator.IEligibilityRoleValidator;
 @RequiredArgsConstructor
 public class DefaultRoleValidator implements IEligibilityRoleValidator {
     private final JpaUserRepository jpaUserRepository;
+
     @Override
     public void validate(Long userId, Permission permission) {
         var user = jpaUserRepository.findById(userId)

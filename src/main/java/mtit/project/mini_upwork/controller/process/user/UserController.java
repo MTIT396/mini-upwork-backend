@@ -51,7 +51,7 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ResponseAPI<?>> getUser( @PathVariable Long id) {
+    public ResponseEntity<ResponseAPI<?>> getUser(@PathVariable Long id) {
         UserDto data = userService.getUserDataById(id);
         var result = ResponseAPI.builder()
                 .code(ResponseCode.SUCCESS.getCode())

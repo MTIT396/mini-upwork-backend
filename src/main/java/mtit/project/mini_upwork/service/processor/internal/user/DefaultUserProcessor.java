@@ -15,6 +15,7 @@ import mtit.project.mini_upwork.service.processor.IUserProcessor;
 public class DefaultUserProcessor implements IUserProcessor {
     private final JpaUserRepository jpaUserRepository;
     private final UserServiceMapper userServiceMapper;
+
     @Override
     public JpaUser edit(UserDto userData, UserDto ownerDto) {
         var mergeData = userServiceMapper.merge(ownerDto, userData);

@@ -6,6 +6,7 @@ import mtit.project.mini_upwork.repository.JpaSkillRepository;
 import mtit.project.mini_upwork.repository.model.JpaSkill;
 import mtit.project.mini_upwork.service.provider.ISkillProvider;
 import org.springframework.stereotype.Component;
+
 import java.util.List;
 import java.util.Optional;
 
