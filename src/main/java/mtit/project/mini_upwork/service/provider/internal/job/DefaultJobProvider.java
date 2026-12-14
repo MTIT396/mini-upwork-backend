@@ -38,7 +38,8 @@ public class DefaultJobProvider implements IJobProvider {
 
     @Override
     public JpaJob getByIdAndClientUserIdOrThrow(Long id, Long clientUserId) {
-        return jpaJobRepository.findByIdAndClientUserId(id, clientUserId)
+        return jpaJobRepository.findByIdForUpdate(id)
+                .filter(job -> job.getClientUserId().equals(clientUserId))
                 .orElseThrow(() -> new ResourceNotFound(
                         "Job not found or not owned by client: " + id));
     }
