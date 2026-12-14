@@ -3,6 +3,7 @@ package mtit.project.mini_upwork.controller.dto.proposal;
 import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
+
 import java.math.BigDecimal;
 
 @Getter

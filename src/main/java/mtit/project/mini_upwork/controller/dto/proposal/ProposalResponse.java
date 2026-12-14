@@ -1,6 +1,7 @@
 package mtit.project.mini_upwork.controller.dto.proposal;
 
 import lombok.*;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
