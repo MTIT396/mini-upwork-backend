@@ -3,6 +3,8 @@ package mtit.project.mini_upwork.service;
 import lombok.RequiredArgsConstructor;
 import mtit.project.mini_upwork.common.web.response.PageableObject;
 import mtit.project.mini_upwork.controller.dto.proposal.*;
+import mtit.project.mini_upwork.service.dto.proposal.ProposalResponseDto;
+import mtit.project.mini_upwork.service.mapper.proposal.ProposalServiceMapper;
 import mtit.project.mini_upwork.exception.*;
 import mtit.project.mini_upwork.repository.*;
 import mtit.project.mini_upwork.repository.model.*;
@@ -23,9 +25,10 @@ public class ProposalService {
     private final JpaJobRepository jobs;
     private final IFreelancerProfileProvider freelancerProfiles;
     private final IEligibilityRoleValidator roles;
+    private final ProposalServiceMapper proposalMapper;
 
     @Transactional
-    public ProposalResponse create(Long userId, Long jobId, CreateProposalRequest request) {
+    public ProposalResponseDto create(Long userId, Long jobId, CreateProposalRequest request) {
         roles.validate(userId, Permission.PROPOSAL_CREATE);
         if (!freelancerProfiles.existsByUserId(userId)) {
             throw new ResourceNotFound("Freelancer profile not found. Create profile first.");
@@ -48,35 +51,35 @@ public class ProposalService {
                 .coverLetter(request.getCoverLetter()).proposedAmount(request.getProposedAmount())
                 .currencyCode(request.getCurrencyCode())
                 .proposedDurationDays(request.getProposedDurationDays()).build();
-        return out(proposals.saveAndFlush(proposal));
+        return proposalMapper.toDto(proposals.saveAndFlush(proposal));
     }
 
     @Transactional(readOnly = true)
-    public PageableObject<List<ProposalResponse>> byJob(Long userId, Long jobId, Pageable pageable) {
+    public PageableObject<List<ProposalResponseDto>> byJob(Long userId, Long jobId, Pageable pageable) {
         roles.validate(userId, Permission.PROPOSAL_VIEW);
         requireOwner(job(jobId), userId);
         return page(proposals.findByJobId(jobId, safePage(pageable)));
     }
 
     @Transactional(readOnly = true)
-    public PageableObject<List<ProposalResponse>> mine(Long userId, Pageable pageable) {
+    public PageableObject<List<ProposalResponseDto>> mine(Long userId, Pageable pageable) {
         roles.validate(userId, Permission.PROPOSAL_CREATE);
         return page(proposals.findByFreelancerUserId(userId, safePage(pageable)));
     }
 
     @Transactional(readOnly = true)
-    public ProposalResponse get(Long userId, Long id) {
+    public ProposalResponseDto get(Long userId, Long id) {
         roles.validate(userId, Permission.PROPOSAL_VIEW);
         var proposal = proposal(id);
         if (!proposal.getFreelancerUserId().equals(userId)
                 && !job(proposal.getJobId()).getClientUserId().equals(userId)) {
             throw new RoleInsufficientException("Only applicant or job owner can view proposal");
         }
-        return out(proposal);
+        return proposalMapper.toDto(proposal);
     }
 
     @Transactional
-    public ProposalResponse withdraw(Long userId, Long id) {
+    public ProposalResponseDto withdraw(Long userId, Long id) {
         roles.validate(userId, Permission.PROPOSAL_WITHDRAW);
         lockJob(proposalJobId(id));
         var proposal = proposal(id);
@@ -85,11 +88,11 @@ public class ProposalService {
         }
         requireSubmitted(proposal);
         proposal.setStatus(ProposalStatus.WITHDRAWN);
-        return out(proposals.saveAndFlush(proposal));
+        return proposalMapper.toDto(proposals.saveAndFlush(proposal));
     }
 
     @Transactional
-    public ProposalResponse decide(Long userId, Long id, boolean accept) {
+    public ProposalResponseDto decide(Long userId, Long id, boolean accept) {
         roles.validate(userId, accept ? Permission.PROPOSAL_ACCEPT : Permission.PROPOSAL_REJECT);
         // Every mutation locks the job before loading proposal state.
         var job = lockJob(proposalJobId(id));
@@ -117,7 +120,7 @@ public class ProposalService {
         } else {
             proposal.setStatus(ProposalStatus.REJECTED);
         }
-        return out(proposals.saveAndFlush(proposal));
+        return proposalMapper.toDto(proposals.saveAndFlush(proposal));
     }
 
     private Long proposalJobId(Long id) {
@@ -170,19 +173,12 @@ public class ProposalService {
                 sort.and(Sort.by(Sort.Direction.DESC, "id")));
     }
 
-    private PageableObject<List<ProposalResponse>> page(Page<JpaProposal> page) {
-        return PageableObject.<List<ProposalResponse>>builder()
-                .content(page.getContent().stream().map(this::out).toList())
+    private PageableObject<List<ProposalResponseDto>> page(Page<JpaProposal> page) {
+        return PageableObject.<List<ProposalResponseDto>>builder()
+                .content(proposalMapper.toDtoList(page.getContent()))
                 .totalElements(page.getTotalElements()).totalPage(page.getTotalPages())
                 .currentPage(page.getNumber()).build();
     }
 
-    private ProposalResponse out(JpaProposal p) {
-        return ProposalResponse.builder().id(p.getId()).jobId(p.getJobId())
-                .freelancerUserId(p.getFreelancerUserId()).coverLetter(p.getCoverLetter())
-                .proposedAmount(p.getProposedAmount()).currencyCode(p.getCurrencyCode())
-                .proposedDurationDays(p.getProposedDurationDays()).status(p.getStatus().name())
-                .createdAt(p.getCreatedAt()).updatedAt(p.getUpdatedAt()).build();
-    }
 }
 
