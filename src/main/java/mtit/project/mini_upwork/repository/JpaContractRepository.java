@@ -2,8 +2,17 @@ package mtit.project.mini_upwork.repository;
 
 import mtit.project.mini_upwork.repository.model.JpaContract;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.domain.*;
+
+import java.util.*;
 
 public interface JpaContractRepository extends JpaRepository<JpaContract, Long> {
     boolean existsByJobId(Long jobId);
+
+    Page<JpaContract> findByClientUserIdOrFreelancerUserId(Long clientUserId, Long freelancerUserId, Pageable pageable);
+
+    Optional<JpaContract> findByIdAndClientUserId(Long id, Long userId);
+
+    Optional<JpaContract> findByIdAndFreelancerUserId(Long id, Long userId);
 }
 
