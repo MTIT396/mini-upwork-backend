@@ -21,6 +21,7 @@ public class ContractService {
     private final JpaMilestoneRepository milestones;
     private final IEligibilityRoleValidator roles;
     private final ContractMapper mapper;
+    private final JpaSubmissionRepository submissions;
 
     @Transactional(readOnly = true)
     public Page<JpaContract> list(Long u, Pageable p) {
@@ -36,7 +37,7 @@ public class ContractService {
 
     @Transactional
     public JpaContract transition(Long u, Long id, ContractStatus target) {
-        var c = get(u, id);
+        var c = lockContract(u, id);
         if (target == ContractStatus.ACTIVE) {
             roles.validate(u, Permission.CONTRACT_ACCEPT);
             if (!c.getStatus().equals("PENDING"))
@@ -46,6 +47,11 @@ public class ContractService {
         } else if (target == ContractStatus.COMPLETED) {
             if (!c.getStatus().equals("ACTIVE"))
                 throw new ValidationFailedException("Only ACTIVE contract can complete");
+            var activeMilestones = milestones.findByContractIdOrderBySequenceNo(id).stream()
+                    .filter(m -> m.getStatus() != MilestoneStatus.CANCELLED).toList();
+            if (!c.getClientUserId().equals(u) || activeMilestones.isEmpty()
+                    || activeMilestones.stream().anyMatch(m -> m.getStatus() != MilestoneStatus.COMPLETED))
+                throw new ValidationFailedException("Only client can complete a contract with all milestones completed");
             c.setStatus("COMPLETED");
             c.setEndAt(java.time.LocalDateTime.now());
         } else {
@@ -66,7 +72,7 @@ public class ContractService {
     @Transactional
     public JpaMilestone createMilestone(Long u, Long cid, CreateMilestoneRequest r) {
         roles.validate(u, Permission.MILESTONE_CREATE);
-        var c = get(u, cid);
+        var c = lockContract(u, cid);
         if (!c.getClientUserId().equals(u) || !c.getStatus().equals("ACTIVE") && !c.getStatus().equals("PENDING"))
             throw new RoleInsufficientException("Only client can add milestone");
         if (milestones.existsByContractIdAndSequenceNo(cid, r.getSequenceNo()))
@@ -93,10 +99,14 @@ public class ContractService {
     @Transactional
     public JpaMilestone updateMilestone(Long u, Long id, UpdateMilestoneRequest r) {
         roles.validate(u, Permission.MILESTONE_UPDATE);
+        var c = lockContract(u, milestones.findContractIdById(id)
+                .orElseThrow(() -> new ResourceNotFound("Milestone not found")));
         var m = milestones.findById(id).orElseThrow(() -> new ResourceNotFound("Milestone not found"));
-        var c = get(u, m.getContractId());
+        requireMutableContract(c);
         if (!c.getClientUserId().equals(u) || m.getStatus() != MilestoneStatus.PENDING)
             throw new ValidationFailedException("Only pending milestone can be updated");
+        if (submissions.existsByMilestoneId(id))
+            throw new ValidationFailedException("Milestone with submissions cannot be changed");
         var sum = milestones.sumActiveAmount(c.getId(), MilestoneStatus.CANCELLED).subtract(m.getAmount()).add(r.getAmount());
         if (sum.compareTo(c.getTotalAmount()) > 0)
             throw new ValidationFailedException("Milestones exceed contract total");
@@ -110,11 +120,31 @@ public class ContractService {
     @Transactional
     public JpaMilestone cancelMilestone(Long u, Long id) {
         roles.validate(u, Permission.MILESTONE_DELETE);
+        var c = lockContract(u, milestones.findContractIdById(id)
+                .orElseThrow(() -> new ResourceNotFound("Milestone not found")));
         var m = milestones.findById(id).orElseThrow(() -> new ResourceNotFound("Milestone not found"));
-        var c = get(u, m.getContractId());
+        requireMutableContract(c);
         if (!c.getClientUserId().equals(u) || m.getStatus() == MilestoneStatus.COMPLETED)
             throw new ValidationFailedException("Milestone cannot be cancelled");
+        if (submissions.existsByMilestoneId(id))
+            throw new ValidationFailedException("Milestone with submissions cannot be cancelled");
         m.setStatus(MilestoneStatus.CANCELLED);
         return milestones.save(m);
+    }
+
+    private JpaContract lockContract(Long userId, Long id) {
+        roles.validate(userId, Permission.CONTRACT_VIEW);
+        var contract = contracts.findByIdForUpdate(id)
+                .orElseThrow(() -> new ResourceNotFound("Contract not found"));
+        if (!contract.getClientUserId().equals(userId) && !contract.getFreelancerUserId().equals(userId)) {
+            throw new RoleInsufficientException("Only contract parties can access contract");
+        }
+        return contract;
+    }
+
+    private void requireMutableContract(JpaContract contract) {
+        if (!"PENDING".equals(contract.getStatus()) && !"ACTIVE".equals(contract.getStatus())) {
+            throw new ValidationFailedException("Contract cannot be changed in its current status");
+        }
     }
 }

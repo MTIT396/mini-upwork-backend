@@ -17,7 +17,7 @@ class ProposalServiceTest {
     final JpaContractRepository contracts = mock(JpaContractRepository.class);
     final JpaJobRepository jobs = mock(JpaJobRepository.class);
     final ProposalService service = new ProposalService(proposals, contracts, jobs,
-            mock(IFreelancerProfileProvider.class), mock(IEligibilityRoleValidator.class));
+            mock(IFreelancerProfileProvider.class), mock(IEligibilityRoleValidator.class), org.mapstruct.factory.Mappers.getMapper(mtit.project.mini_upwork.service.mapper.proposal.ProposalServiceMapper.class));
     JpaJob job;
     JpaProposal proposal;
 
@@ -74,4 +74,3 @@ class ProposalServiceTest {
         verify(contracts, never()).save(any());
     }
 }
-
